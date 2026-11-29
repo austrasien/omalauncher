@@ -463,7 +463,7 @@ internal val ACTION_WORDS =
     )
 
 /** The tile's size, readable anywhere a declaration of the same name doesn't shadow it. */
-internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "screenWidth", "screenHeight", "screenInset", "screenTop", "screenLeft", "screenRight", "corners", "gapsIn", "gapsOut", "borderWidth", "tileOpacity", "tileFrost")
+internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "fontScale", "screenWidth", "screenHeight", "screenInset", "screenTop", "screenLeft", "screenRight", "corners", "gapsIn", "gapsOut", "borderWidth", "tileOpacity", "tileFrost")
 
 /** Builtins that always give a number (or null, which reads as …). */
 internal val NUMBERS = setOf("int", "round", "floor", "ceil", "abs", "fixed", "len", "count", "sum", "min", "max", "clamp")

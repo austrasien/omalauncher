@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- While typing in the bar: the line that asks for the contacts permission, so the two closest contacts show above the drawer. -->
+    <string name="contacts_allow">show contacts here</string>
+    <!-- What screen readers say for a contact's call button. %1$s is the contact's name. -->
+    <string name="contacts_call">call %1$s</string>
+    <!-- The bar's calculator row: a tap copies the result. -->
+    <string name="calc_copy">tap to copy</string>
+    <string name="calc_copied">copied</string>
+    <!-- The bar's actions for what's typed: a number, an email, a web address or any text. -->
+    <string name="action_call">call</string>
+    <string name="action_sms">text</string>
+    <string name="action_add_contact">add contact</string>
+    <string name="action_mail">write a mail</string>
+    <string name="action_site">open site</string>
+    <string name="action_web">search the web</string>
+    <string name="action_maps">search maps</string>
+    <!-- Under a SimpleX contact's name in the bar's rows (from MessagesX), and with how many messages wait. -->
+    <string name="contacts_simplex" translatable="false">SimpleX</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d unread</string>
+</resources>

@@ -135,6 +135,14 @@ internal sealed interface AppHit {
     }
 }
 
+/** The Android package behind an app or a shortcut, for its drawer tab; null for owl and Linux apps. */
+internal fun AppHit.packageName(): String? =
+    when (this) {
+        is AppHit.Android -> app.component.packageName
+        is AppHit.Shortcut -> shortcut.ref.packageName
+        else -> null
+    }
+
 internal fun allApps(runtime: Runtime): List<AppHit> =
     runtime.widgets.apps().map { AppHit.Owl(it) } + runtime.linuxApps.apps.map { AppHit.Linux(it) } + runtime.androidApps.apps.map { AppHit.Android(it) } +
         runtime.androidApps.shortcuts.map { AppHit.Shortcut(it) }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">tampilkan kontak di sini</string>
+    <string name="contacts_call">telepon %1$s</string>
+    <string name="calc_copy">ketuk untuk menyalin</string>
+    <string name="calc_copied">disalin</string>
+    <string name="action_call">telepon</string>
+    <string name="action_sms">sms</string>
+    <string name="action_add_contact">tambah kontak</string>
+    <string name="action_mail">tulis email</string>
+    <string name="action_site">buka situs</string>
+    <string name="action_web">cari di web</string>
+    <string name="action_maps">cari di peta</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d belum dibaca</string>
+</resources>

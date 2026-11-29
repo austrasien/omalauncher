@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">ここに連絡先を表示</string>
+    <string name="contacts_call">%1$s に電話</string>
+    <string name="calc_copy">タップしてコピー</string>
+    <string name="calc_copied">コピーしました</string>
+    <string name="action_call">電話</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_add_contact">連絡先に追加</string>
+    <string name="action_mail">メールを書く</string>
+    <string name="action_site">サイトを開く</string>
+    <string name="action_web">ウェブで検索</string>
+    <string name="action_maps">マップで検索</string>
+    <string name="contacts_simplex_unread">SimpleX · 未読 %1$d</string>
+</resources>

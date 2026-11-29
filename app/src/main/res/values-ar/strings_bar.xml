@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">إظهار جهات الاتصال هنا</string>
+    <string name="contacts_call">اتصال بـ %1$s</string>
+    <string name="calc_copy">انقر للنسخ</string>
+    <string name="calc_copied">تم النسخ</string>
+    <string name="action_call">اتصال</string>
+    <string name="action_sms">رسالة</string>
+    <string name="action_add_contact">إضافة جهة اتصال</string>
+    <string name="action_mail">كتابة بريد</string>
+    <string name="action_site">فتح الموقع</string>
+    <string name="action_web">البحث في الويب</string>
+    <string name="action_maps">البحث في الخرائط</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d غير مقروءة</string>
+</resources>

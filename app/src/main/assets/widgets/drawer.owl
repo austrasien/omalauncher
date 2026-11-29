@@ -2,7 +2,7 @@ panel "app drawer" {
   // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
   // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
   // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
-  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.4"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind and in tabs sorted automatically (contact, work, media, outings, games, tools), search as you type in the prompt bar, and each app's long-press menu"; version: "1.7"; license: "MIT"; category: "system"; owl: 27 }
   // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
   asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
@@ -17,6 +17,7 @@ panel "app drawer" {
       settings: "settings"; turnOn: "turn on"; pause: "pause"; installing: "installing…"; installLinux: "install linux"
       open: "open"; ask: "ask"; askInstallLinux: "ask an agent · install linux"; askInstallAgent: "ask an agent · install one"
       askAgent: (bin, text) => "ask ${bin}: ${text}"
+      catAll: "all"; catContact: "contact"; catWork: "work"; catMedia: "media"; catOutings: "outings"; catGames: "games"; catTools: "tools"
     }
     id {
       personal: "pribadi"; work: "kerja"; apps: "aplikasi"; linux: "linux"; shortcuts: "pintasan"; android: "android"
@@ -25,6 +26,7 @@ panel "app drawer" {
       settings: "setelan"; turnOn: "aktifkan"; pause: "jeda"; installing: "menginstal…"; installLinux: "instal linux"
       open: "buka"; ask: "tanya"; askInstallLinux: "tanya agen · instal linux"; askInstallAgent: "tanya agen · instal satu"
       askAgent: (bin, text) => "tanya ${bin}: ${text}"
+      catAll: "semua"; catContact: "kontak"; catWork: "kerja"; catMedia: "media"; catOutings: "jalan-jalan"; catGames: "game"; catTools: "alat"
     }
     es {
       personal: "personal"; work: "trabajo"; apps: "apps"; linux: "linux"; shortcuts: "accesos directos"; android: "android"
@@ -33,6 +35,7 @@ panel "app drawer" {
       settings: "configuración"; turnOn: "activar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
       open: "abrir"; ask: "preguntar"; askInstallLinux: "preguntar a un agente · instalar linux"; askInstallAgent: "preguntar a un agente · instalar uno"
       askAgent: (bin, text) => "preguntar a ${bin}: ${text}"
+      catAll: "todo"; catContact: "contacto"; catWork: "trabajo"; catMedia: "medios"; catOutings: "salidas"; catGames: "juegos"; catTools: "utilidades"
     }
     pt {
       personal: "pessoal"; work: "trabalho"; apps: "apps"; linux: "linux"; shortcuts: "atalhos"; android: "android"
@@ -41,6 +44,7 @@ panel "app drawer" {
       settings: "configurações"; turnOn: "ativar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
       open: "abrir"; ask: "perguntar"; askInstallLinux: "perguntar a um agente · instalar linux"; askInstallAgent: "perguntar a um agente · instalar um"
       askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"
+      catAll: "tudo"; catContact: "contato"; catWork: "trabalho"; catMedia: "mídia"; catOutings: "passeios"; catGames: "jogos"; catTools: "ferramentas"
     }
     de {
       personal: "persönlich"; work: "arbeit"; apps: "apps"; linux: "linux"; shortcuts: "verknüpfungen"; android: "android"
@@ -49,6 +53,7 @@ panel "app drawer" {
       settings: "einstellungen"; turnOn: "aktivieren"; pause: "pausieren"; installing: "wird installiert…"; installLinux: "linux installieren"
       open: "öffnen"; ask: "fragen"; askInstallLinux: "einen agenten fragen · linux installieren"; askInstallAgent: "einen agenten fragen · einen installieren"
       askAgent: (bin, text) => "${bin} fragen: ${text}"
+      catAll: "alle"; catContact: "kontakt"; catWork: "arbeit"; catMedia: "medien"; catOutings: "unterwegs"; catGames: "spiele"; catTools: "tools"
     }
     zh {
       personal: "个人"; work: "工作"; apps: "应用"; linux: "linux"; shortcuts: "快捷方式"; android: "android"
@@ -57,6 +62,7 @@ panel "app drawer" {
       settings: "设置"; turnOn: "开启"; pause: "暂停"; installing: "正在安装…"; installLinux: "安装 linux"
       open: "打开"; ask: "提问"; askInstallLinux: "问智能体 · 安装 linux"; askInstallAgent: "问智能体 · 先装一个"
       askAgent: (bin, text) => "问 ${bin}：${text}"
+      catAll: "全部"; catContact: "联系"; catWork: "工作"; catMedia: "媒体"; catOutings: "出行"; catGames: "游戏"; catTools: "工具"
     }
     ru {
       personal: "личные"; work: "рабочие"; apps: "приложения"; linux: "linux"; shortcuts: "ярлыки"; android: "android"
@@ -65,6 +71,7 @@ panel "app drawer" {
       settings: "настройки"; turnOn: "включить"; pause: "приостановить"; installing: "установка…"; installLinux: "установить linux"
       open: "открыть"; ask: "спросить"; askInstallLinux: "спросить агента · установить linux"; askInstallAgent: "спросить агента · установить агента"
       askAgent: (bin, text) => "спросить ${bin}: ${text}"
+      catAll: "все"; catContact: "связь"; catWork: "работа"; catMedia: "медиа"; catOutings: "поездки"; catGames: "игры"; catTools: "утилиты"
     }
     ja {
       personal: "個人用"; work: "仕事用"; apps: "アプリ"; linux: "linux"; shortcuts: "ショートカット"; android: "android"
@@ -73,6 +80,7 @@ panel "app drawer" {
       settings: "設定"; turnOn: "オンにする"; pause: "一時停止"; installing: "インストール中…"; installLinux: "linux をインストール"
       open: "開く"; ask: "聞く"; askInstallLinux: "エージェントに聞く · linux をインストール"; askInstallAgent: "エージェントに聞く · まずインストール"
       askAgent: (bin, text) => "${bin} に聞く：${text}"
+      catAll: "すべて"; catContact: "連絡"; catWork: "仕事"; catMedia: "メディア"; catOutings: "おでかけ"; catGames: "ゲーム"; catTools: "ツール"
     }
     uk {
       personal: "особисті"; work: "робочі"; apps: "додатки"; linux: "linux"; shortcuts: "ярлики"; android: "android"
@@ -81,6 +89,7 @@ panel "app drawer" {
       settings: "налаштування"; turnOn: "увімкнути"; pause: "призупинити"; installing: "встановлення…"; installLinux: "встановити linux"
       open: "відкрити"; ask: "запитати"; askInstallLinux: "запитати агента · встановити linux"; askInstallAgent: "запитати агента · встановити агента"
       askAgent: (bin, text) => "запитати ${bin}: ${text}"
+      catAll: "усі"; catContact: "зв’язок"; catWork: "робота"; catMedia: "медіа"; catOutings: "поїздки"; catGames: "ігри"; catTools: "утиліти"
     }
     fr {
       personal: "perso"; work: "pro"; apps: "applis"; linux: "linux"; shortcuts: "raccourcis"; android: "android"
@@ -89,6 +98,7 @@ panel "app drawer" {
       settings: "paramètres"; turnOn: "activer"; pause: "mettre en pause"; installing: "installation…"; installLinux: "installer linux"
       open: "ouvrir"; ask: "demander"; askInstallLinux: "demander à un agent · installer linux"; askInstallAgent: "demander à un agent · en installer un"
       askAgent: (bin, text) => "demander à ${bin} : ${text}"
+      catAll: "tout"; catContact: "contact"; catWork: "travail"; catMedia: "médias"; catOutings: "sorties"; catGames: "jeux"; catTools: "outils"
     }
     tr {
       personal: "kişisel"; work: "iş"; apps: "uygulamalar"; linux: "linux"; shortcuts: "kısayollar"; android: "android"
@@ -98,6 +108,7 @@ panel "app drawer" {
       open: "aç"; ask: "sor"; askInstallLinux: "bir ajana sor · linux’u yükle"; askInstallAgent: "bir ajana sor · önce ajan yükle"
       // Not "${bin}’a sor": the suffix follows the name's vowels.
       askAgent: (bin, text) => "${bin} ile sor: ${text}"
+      catAll: "tümü"; catContact: "iletişim"; catWork: "iş"; catMedia: "medya"; catOutings: "gezi"; catGames: "oyunlar"; catTools: "araçlar"
     }
     it {
       personal: "personali"; work: "lavoro"; apps: "app"; linux: "linux"; shortcuts: "scorciatoie"; android: "android"
@@ -106,6 +117,7 @@ panel "app drawer" {
       settings: "impostazioni"; turnOn: "attiva"; pause: "metti in pausa"; installing: "installazione…"; installLinux: "installa linux"
       open: "apri"; ask: "chiedi"; askInstallLinux: "chiedi a un agente · installa linux"; askInstallAgent: "chiedi a un agente · installane uno"
       askAgent: (bin, text) => "chiedi a ${bin}: ${text}"
+      catAll: "tutto"; catContact: "contatti"; catWork: "lavoro"; catMedia: "media"; catOutings: "uscite"; catGames: "giochi"; catTools: "strumenti"
     }
     vi {
       personal: "cá nhân"; work: "công việc"; apps: "ứng dụng"; linux: "linux"; shortcuts: "lối tắt"; android: "android"
@@ -114,6 +126,7 @@ panel "app drawer" {
       settings: "cài đặt"; turnOn: "bật"; pause: "tạm dừng"; installing: "đang cài đặt…"; installLinux: "cài đặt linux"
       open: "mở"; ask: "hỏi"; askInstallLinux: "hỏi tác nhân · cài đặt linux"; askInstallAgent: "hỏi tác nhân · cài một tác nhân"
       askAgent: (bin, text) => "hỏi ${bin}: ${text}"
+      catAll: "tất cả"; catContact: "liên lạc"; catWork: "công việc"; catMedia: "đa phương tiện"; catOutings: "đi chơi"; catGames: "trò chơi"; catTools: "công cụ"
     }
     ar {
       personal: "شخصي"; work: "العمل"; apps: "التطبيقات"; linux: "linux"; shortcuts: "الاختصارات"; android: "android"
@@ -122,6 +135,7 @@ panel "app drawer" {
       settings: "الإعدادات"; turnOn: "تفعيل"; pause: "إيقاف مؤقت"; installing: "جارٍ التثبيت…"; installLinux: "تثبيت linux"
       open: "فتح"; ask: "اسأل"; askInstallLinux: "اسأل وكيلا · ثبّت linux"; askInstallAgent: "اسأل وكيلا · ثبّت واحدا"
       askAgent: (bin, text) => "اسأل ${bin}: ${text}"
+      catAll: "الكل"; catContact: "التواصل"; catWork: "العمل"; catMedia: "الوسائط"; catOutings: "الخروج"; catGames: "الألعاب"; catTools: "الأدوات"
     }
     fa {
       personal: "شخصی"; work: "کاری"; apps: "برنامه‌ها"; linux: "linux"; shortcuts: "میان‌برها"; android: "android"
@@ -130,6 +144,7 @@ panel "app drawer" {
       settings: "تنظیمات"; turnOn: "روشن کردن"; pause: "مکث"; installing: "در حال نصب…"; installLinux: "نصب linux"
       open: "باز کردن"; ask: "پرسیدن"; askInstallLinux: "از عامل بپرسید · نصب linux"; askInstallAgent: "از عامل بپرسید · نصب یک عامل"
       askAgent: (bin, text) => "از ${bin} بپرسید: ${text}"
+      catAll: "همه"; catContact: "ارتباط"; catWork: "کار"; catMedia: "رسانه"; catOutings: "بیرون‌رفتن"; catGames: "بازی‌ها"; catTools: "ابزارها"
     }
   }
   source d = android.drawer
@@ -139,6 +154,23 @@ panel "app drawer" {
   state menu = ""
   state menuShortcuts = null
   state tab = "personal"
+  // The category tab: "all", or one of the tabs the launcher sorts Android apps into (each app's category).
+  state cat = "all"
+  let cats = ["all", "contact", "work", "media", "outings", "games", "tools"]
+  // The tabs fill the line beside the settings button: the open one in full, the others cut to as many first letters
+  // as the room leaves, shared out so the line is full. A letter of the 13 sp mono font is 0.6 of it, times the
+  // phone's font size; a tab has 14 dp of padding.
+  let tabChar = 13 * 0.6 * (fontScale ?? 1)
+  let tabLens = cats.map(c => len(get(str, "cat" + capitalize(c))))
+  let tabOpen = max(0, indexOf(cats, cat))
+  let profileTabs = d.work != null ? (len(str.personal) + len(str.work)) * tabChar + 28 : 0
+  let tabBudget = floor(((screenWidth ?? 400) - 20 - 44 - 4 - profileTabs - len(cats) * 14) / tabChar) - tabLens[tabOpen]
+  let tabOthers = range(len(cats)).filter(i => i != tabOpen)
+  // The longest cut every other tab can have, then one letter more for the first ones while letters are left.
+  let tabCut = reduce(range(1, 40), (best, l) => sum(tabOthers.map(i => min(tabLens[i], l))) <= tabBudget ? l : best, 1)
+  let tabLonger = tabOthers.filter(i => tabLens[i] > tabCut)
+  let tabSpare = tabBudget - sum(tabOthers.map(i => min(tabLens[i], tabCut)))
+  let tabLetters = range(len(cats)).map(i => i == tabOpen ? tabLens[i] : min(tabLens[i], tabCut + (indexOf(tabLonger, i) >= 0 && indexOf(tabLonger, i) < tabSpare ? 1 : 0)))
   // The result picked with the arrow or Tab keys, -1 for the ask row; null follows the ranking.
   state pick = null
 
@@ -148,7 +180,10 @@ panel "app drawer" {
   let searching = typed != ""
   let mine = d.apps.filter(a => (tab == "work") == (a.profile == "work"))
   // Each section's id keys its rows; its title is the one shown.
-  let sections = tab == "work" ? [
+  // A category tab is one list: the Android apps and shortcuts the launcher sorted into it.
+  let sections = cat != "all" ? [
+      {id: "c:" + cat, title: get(str, "cat" + capitalize(cat)), apps: mine.filter(a => a.category == cat), work: tab == "work"}
+    ] : tab == "work" ? [
       {id: "shortcuts", title: str.shortcuts, apps: mine.filter(a => a.kind == "shortcut")},
       {id: "work", title: d.work.paused ? str.workPaused : str.workApps, apps: mine.filter(a => a.kind == "android"), work: true}
     ] : [
@@ -301,7 +336,16 @@ panel "app drawer" {
       for t in d.work != null && !searching ? ["personal", "work"] : [] {
         Text { text: get(str, t); color: tab == t ? accent : muted; background: tab == t ? surface : transparent; radius: 18 * corners; padding: [14, 10]; onTap: tab = t }
       }
-      Spacer { weight: 1 }
+      // The category tabs; while typing, search covers every app.
+      Row {
+        weight: 1
+        gap: 0
+        align: center
+        for c, i in searching ? [] : cats {
+          let full = get(str, "cat" + capitalize(c))
+          Text { text: sub(full, 0, tabLetters[i]); font: mono; fontSize: 13; maxLines: 1; color: cat == c ? accent : muted; background: cat == c ? surface : transparent; radius: 18 * corners; padding: [7, 10]; onTap: cat = c }
+        }
+      }
       Box {
         size: 44
         radius: 22 * corners

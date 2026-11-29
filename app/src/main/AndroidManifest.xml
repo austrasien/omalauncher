@@ -16,6 +16,10 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Widgets' android.calendar, only after a tap on calendar("request"). -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- The bar's contact rows (ContactHits): the two contacts closest to what's typed, after a tap allows it. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Their call button dials at once; refused, it opens the dialer on the number instead. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
 
     <!-- AirPods' batteries and settings for android.airpods (AirPods.kt), over their own link. Asked for by a widget's
          first airpods(...); before Android 12, BLUETOOTH covers it. -->
@@ -29,6 +33,10 @@
 
     <uses-feature
         android:name="android.software.live_wallpaper"
+        android:required="false" />
+    <!-- CALL_PHONE alone would make Play require telephony: tablets without it keep the launcher. -->
+    <uses-feature
+        android:name="android.hardware.telephony"
         android:required="false" />
 
     <queries>

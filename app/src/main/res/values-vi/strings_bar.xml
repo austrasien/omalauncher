@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">hiện danh bạ ở đây</string>
+    <string name="contacts_call">gọi %1$s</string>
+    <string name="calc_copy">chạm để sao chép</string>
+    <string name="calc_copied">đã sao chép</string>
+    <string name="action_call">gọi</string>
+    <string name="action_sms">nhắn tin</string>
+    <string name="action_add_contact">thêm liên hệ</string>
+    <string name="action_mail">viết email</string>
+    <string name="action_site">mở trang</string>
+    <string name="action_web">tìm trên web</string>
+    <string name="action_maps">tìm trên bản đồ</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d chưa đọc</string>
+</resources>

@@ -76,6 +76,7 @@ import dev.omalauncher.apps.OfferedShortcut
 import dev.omalauncher.ui.home.AppHandlers
 import dev.omalauncher.ui.home.ShortcutMenu
 import dev.omalauncher.ui.home.initials
+import dev.omalauncher.ui.home.packageName
 import dev.omalauncher.ui.home.AppHit
 import dev.omalauncher.ui.EmbeddedBrowser
 import dev.omalauncher.ui.home.act
@@ -560,6 +561,8 @@ class WidgetServices(
                 // Its silhouette whether or not icons are monochrome, to tint any color (owl 24).
                 "mask" to Str("mask:" + hit.key),
                 "profile" to (hit.profileKind?.let(::Str) ?: Null),
+                // The drawer's tab for an Android app or shortcut, sorted automatically (AppCategories); null for owl and Linux apps.
+                "category" to (hit.packageName()?.let { Str(runtime.appCategories.of(it)) } ?: Null),
                 "alias" to (hit.alias?.let(::Str) ?: Null),
                 "paused" to bool(hit.paused(runtime)),
                 // Whether `icon` draws anything: its silhouette, with monochrome icons. Without one, the drawer shows the initials.

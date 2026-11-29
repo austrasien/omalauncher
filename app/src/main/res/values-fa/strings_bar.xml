@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">نمایش مخاطبان در اینجا</string>
+    <string name="contacts_call">تماس با %1$s</string>
+    <string name="calc_copy">برای کپی بزنید</string>
+    <string name="calc_copied">کپی شد</string>
+    <string name="action_call">تماس</string>
+    <string name="action_sms">پیامک</string>
+    <string name="action_add_contact">افزودن مخاطب</string>
+    <string name="action_mail">نوشتن ایمیل</string>
+    <string name="action_site">باز کردن سایت</string>
+    <string name="action_web">جستجو در وب</string>
+    <string name="action_maps">جستجو در نقشه</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d خوانده‌نشده</string>
+</resources>

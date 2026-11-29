@@ -134,6 +134,18 @@ class Runtime(
     /** Widgets' android.calendar, calendar("request") and calendar("open"). */
     val calendar = PhoneCalendar(context)
 
+    /** The phone's contacts for the bar: the two closest to what's typed, with a call button (ContactHits). */
+    val contacts = dev.omalauncher.system.PhoneContacts(context)
+
+    /** The drawer's tab for each Android app, sorted automatically. */
+    val appCategories = dev.omalauncher.apps.AppCategories(context)
+
+    /** MessagesX's SimpleX contacts for the bar's contact rows, read from the phone folders granted. */
+    val simplex by lazy { dev.omalauncher.system.SimplexContacts(context, phoneFolders) }
+
+    /** Which contact was picked for what was typed, so the most picked comes first. */
+    val contactUsage by lazy { dev.omalauncher.system.ContactUsage(context) }
+
     /** The phone's folders the user let Linux reach: in Files, and through `omalauncher`. */
     val phoneFolders = PhoneFolders(context)
 

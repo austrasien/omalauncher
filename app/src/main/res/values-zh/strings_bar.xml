@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">在这里显示联系人</string>
+    <string name="contacts_call">呼叫 %1$s</string>
+    <string name="calc_copy">点按复制</string>
+    <string name="calc_copied">已复制</string>
+    <string name="action_call">呼叫</string>
+    <string name="action_sms">短信</string>
+    <string name="action_add_contact">添加联系人</string>
+    <string name="action_mail">写邮件</string>
+    <string name="action_site">打开网站</string>
+    <string name="action_web">网页搜索</string>
+    <string name="action_maps">地图搜索</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d 条未读</string>
+</resources>

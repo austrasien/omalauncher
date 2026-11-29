@@ -264,6 +264,12 @@ private fun DesktopScreen(
                 .imePadding()
                 .then(if (side != null) Modifier.wrapContentWidth().widthIn(max = ReadingWidth) else Modifier),
         ) {
+            // While something is typed: a calculation's result, the two closest contacts and actions for the text (call, search…), at the top over the drawer's results.
+            if (panelShown) {
+                CalcHit(state.query)
+                ContactHits(runtime, state.query)
+                QuickActions(runtime, state.query)
+            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 val slide =
                     Modifier.graphicsLayer {

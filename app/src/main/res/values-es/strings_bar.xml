@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">mostrar contactos aquí</string>
+    <string name="contacts_call">llamar a %1$s</string>
+    <string name="calc_copy">toca para copiar</string>
+    <string name="calc_copied">copiado</string>
+    <string name="action_call">llamar</string>
+    <string name="action_sms">sms</string>
+    <string name="action_add_contact">añadir contacto</string>
+    <string name="action_mail">escribir correo</string>
+    <string name="action_site">abrir sitio</string>
+    <string name="action_web">buscar en la web</string>
+    <string name="action_maps">buscar en mapas</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d sin leer</string>
+</resources>

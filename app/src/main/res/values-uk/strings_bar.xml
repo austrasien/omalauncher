@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">показувати контакти тут</string>
+    <string name="contacts_call">зателефонувати: %1$s</string>
+    <string name="calc_copy">торкніться, щоб скопіювати</string>
+    <string name="calc_copied">скопійовано</string>
+    <string name="action_call">зателефонувати</string>
+    <string name="action_sms">смс</string>
+    <string name="action_add_contact">додати контакт</string>
+    <string name="action_mail">написати лист</string>
+    <string name="action_site">відкрити сайт</string>
+    <string name="action_web">шукати в інтернеті</string>
+    <string name="action_maps">шукати на мапі</string>
+    <string name="contacts_simplex_unread">SimpleX · непрочитаних: %1$d</string>
+</resources>

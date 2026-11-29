@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_allow">kişileri burada göster</string>
+    <string name="contacts_call">ara: %1$s</string>
+    <string name="calc_copy">kopyalamak için dokun</string>
+    <string name="calc_copied">kopyalandı</string>
+    <string name="action_call">ara</string>
+    <string name="action_sms">sms</string>
+    <string name="action_add_contact">kişi ekle</string>
+    <string name="action_mail">e-posta yaz</string>
+    <string name="action_site">siteyi aç</string>
+    <string name="action_web">web\'de ara</string>
+    <string name="action_maps">haritada ara</string>
+    <string name="contacts_simplex_unread">SimpleX · %1$d okunmamış</string>
+</resources>
