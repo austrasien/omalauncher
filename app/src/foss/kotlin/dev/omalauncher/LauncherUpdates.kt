@@ -81,13 +81,16 @@ class LauncherUpdates(
 
     internal companion object {
         const val TAG = "LauncherUpdates"
-        const val RELEASES = "https://api.github.com/repos/SimonSchubert/omalauncher/releases?per_page=20"
+        /** This fork's releases, signed with its own key: the original's APKs couldn't replace it. */
+        const val RELEASES = "https://api.github.com/repos/austrasien/omalauncher/releases?per_page=20"
         const val CHECK_EVERY = 60 * 60_000L
 
         /** F-Droid and the clients of its repositories. */
         val FDROID_CLIENTS = setOf("org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify", "com.machiav3lli.fdroid")
 
-        private val TAG_VERSION = Regex("""v(\d+(?:\.\d+)*)""")
+        private val NUMBER = Regex("""\d+""")
+
+        private val TAG_VERSION = Regex("""v(\d+(?:\.\d+)*(?:-fork\.\d+)?)""")
 
         /**
          * The newest release in GitHub's releases [json] that's newer than [current], as its version and page; only
@@ -108,13 +111,16 @@ class LauncherUpdates(
             return versions.filter { compareVersions(it.first, current) > 0 }.maxWithOrNull { a, b -> compareVersions(a.first, b.first) }
         }
 
-        /** Compares dotted versions part by part as numbers: 1.10.0 is after 1.9.2; a missing part is 0. */
+        /**
+         * Compares dotted versions part by part as numbers: 1.10.0 is after 1.9.2; a missing part is 0. The fork's
+         * number counts as one more part: 1.14.0-fork.2 is after 1.14.0-fork.1, which is after 1.14.0.
+         */
         fun compareVersions(
             a: String,
             b: String,
         ): Int {
-            val x = a.split('.').map { it.toIntOrNull() ?: 0 }
-            val y = b.split('.').map { it.toIntOrNull() ?: 0 }
+            val x = NUMBER.findAll(a).map { it.value.toIntOrNull() ?: 0 }.toList()
+            val y = NUMBER.findAll(b).map { it.value.toIntOrNull() ?: 0 }.toList()
             for (i in 0 until maxOf(x.size, y.size)) {
                 val c = x.getOrElse(i) { 0 }.compareTo(y.getOrElse(i) { 0 })
                 if (c != 0) return c
